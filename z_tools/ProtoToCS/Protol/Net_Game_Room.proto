@@ -1,0 +1,38 @@
+syntax = "proto3";
+package Pb;
+option go_package = "./pb";
+/*
+   	房间协议
+
+   added by yh @ 2024/01/16 18:14
+   注意:
+*/
+//房间信息
+message Base_Room_RoomInfo{
+}
+//进入房间
+message Net_Room_EnterRoomReq{
+  int32 TaskId =1;//任务Id
+}
+//进入房间 返回
+message Net_Room_EnterRoomRet{
+  int32 Ret =1;//0:领取成功;1:未知错误;2:已经领取;3:条件不满足;
+}
+
+//离开房间
+message Net_Room_LeaveRoomReq{
+  int32 TaskId =1;//任务Id
+}
+//离开房间
+message Net_Room_LeaveRoomRet{
+  int32 Ret =1;//0:领取成功;1:未知错误;2:已经领取;3:条件不满足;
+}
+
+//获取房间信息
+message Net_Room_GetRoomInfoReq{
+  int32 TaskId =1;//任务Id
+}
+//获取房间信息
+message Net_Room_GetRoomInfoRet{
+  int32 Ret =1;//0:领取成功;1:未知错误;2:已经领取;3:条件不满足;
+}

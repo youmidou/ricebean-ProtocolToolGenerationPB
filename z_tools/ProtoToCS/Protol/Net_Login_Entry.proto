@@ -1,0 +1,85 @@
+syntax = "proto3";
+package Pb;
+option go_package = "./pb";
+/*
+   	Login_Entry
+
+   added by yh @ 2025/08/12 22:51
+   说明:
+      1:登录服务器入口消息，请求使用http解析协议;
+   规则:
+   1:代理服务器，也是登录服务器，负责负载均衡游戏服务器；
+   2:http请求;
+   3:代理服务--负载均衡-->GameServer;
+   4:;
+*/
+//游戏服务器信息
+message Base_Login_Entry_GameInfo{
+  string UserId = 1;//用户Id
+  string GameId = 2;//游戏服务器Id
+  string GameType=3;//游戏服务器类型
+  string GameAddress = 4;//游戏服务器链接地址
+}
+//获取游戏服务器列表 路由地址:/games
+message Net_Login_Entry_GamesReq{
+}
+message Net_Login_Entry_GamesRet{
+  int32 Ret =1;//0:成功;1:未知错误;2:关服维护中;3:;
+  repeated Base_Login_Entry_GameInfo GameInfoList =3;//游戏服务器列表
+}
+
+//用户信息
+message Base_Login_Entry_UserInfo{
+  string UserId = 1;//用户Id
+  string UserName = 2;//用户Id
+  string Platform = 3;//平台
+  string Credential=5;//登录凭证 UserToken
+}
+
+//登录 路由地址:/login
+message Net_Login_Entry_LoginReq{
+  string DeviceId =1;
+  string Credential =2;//登录凭据
+  string Package = 3; //包名
+  string Version = 4; //包版本号
+  string HotVersion = 5; //热更新资源版本号
+  string DeviceModel = 6;//设备型号
+  string SysVersion = 7;//系统版本
+  bool   IsRealLogin = 8;//是否真实登录
+
+  string  FacebookId = 10;
+  string  AppleId = 11;//
+  string  HmsId=12;
+
+}
+message Net_Login_Entry_LoginRet{
+  int32 Ret =1;//0:成功;1:未知错误;2:关服维护中;3:;
+  string ErrorMessage =2;//错误消息
+  string UserId=3;//用户Id
+  Base_Login_Entry_UserInfo UserInfo =4;//用户信息
+  string GameServerAddress =5;//链接游戏服务器地址
+
+}
+//登出 路由地址:/logout
+message Net_Login_Entry_LogoutReq{
+  string UserId =1;//
+}
+message Net_Login_Entry_LogoutRet{
+  int32 Ret =1;//0:成功;1:未知错误;2:关服维护中;3:;
+}
+
+//注册 路由地址:/register
+message Net_Login_Entry_RegisterReq{
+  string Account =1;//帐户
+  string Pwd =2;//密码
+  string BindEmail=3;//绑定邮箱
+  string BindMobilePhone=4;//绑定手机
+}
+message Net_Login_Entry_RegisterRet{
+  int32 Ret =1;//0:成功;1:失败;
+  repeated Base_Login_Entry_UserInfo UserInfo =2;//用户信息
+}
+
+
+
+
